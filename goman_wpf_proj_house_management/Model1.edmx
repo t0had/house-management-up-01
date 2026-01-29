@@ -1,0 +1,648 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+      <Schema Namespace="Хранилище HouseManageDBModel" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="AllAddresses">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Name" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="StartOfManagement" Type="date" Nullable="false" />
+          <Property Name="NumberOfStories" Type="int" Nullable="false" />
+          <Property Name="NumberOfFlats" Type="int" />
+          <Property Name="Year" Type="int" Nullable="false" />
+          <Property Name="AreaM2" Type="float" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Applications">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="AddressID" Type="int" Nullable="false" />
+          <Property Name="FlatNumber" Type="int" Nullable="false" />
+          <Property Name="ResidentID" Type="int" Nullable="false" />
+          <Property Name="PhoneNumber" Type="varchar" MaxLength="50" />
+          <Property Name="ProblemDescription" Type="varchar" MaxLength="500" Nullable="false" />
+          <Property Name="EmployeeID" Type="int" Nullable="false" />
+          <Property Name="ApplicationStatusID" Type="int" Nullable="false" />
+          <Property Name="DateOfCompletion" Type="datetime" />
+        </EntityType>
+        <EntityType Name="ApplicationStatuses">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Name" Type="varchar" MaxLength="100" Nullable="false" />
+        </EntityType>
+        <EntityType Name="DebtsList">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="AddressID" Type="int" Nullable="false" />
+          <Property Name="FlatNumber" Type="int" Nullable="false" />
+          <Property Name="OwnerID" Type="int" Nullable="false" />
+          <Property Name="PhoneNumber" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="Water" Type="numeric" Precision="15" Scale="2" Nullable="false" />
+          <Property Name="Electricity" Type="numeric" Precision="15" Scale="2" />
+        </EntityType>
+        <EntityType Name="Employees">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="FIO" Type="varchar" MaxLength="150" Nullable="false" />
+          <Property Name="PhoneNumber" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="PositionID" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="PaymentReport">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="OwnerID" Type="int" Nullable="false" />
+          <Property Name="AddressID" Type="int" Nullable="false" />
+          <Property Name="FlatNumber" Type="int" Nullable="false" />
+          <Property Name="Period" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Credited" Type="numeric" Precision="15" Scale="2" Nullable="false" />
+          <Property Name="Paid" Type="numeric" Precision="15" Scale="2" />
+        </EntityType>
+        <EntityType Name="Positions">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Name" Type="varchar" MaxLength="100" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Residents">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="FIO" Type="nvarchar" MaxLength="150" Nullable="false" />
+        </EntityType>
+        <Association Name="FK__Applicati__Addre__3D5E1FD2">
+          <End Role="AllAddresses" Type="Self.AllAddresses" Multiplicity="1" />
+          <End Role="Applications" Type="Self.Applications" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AllAddresses">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Applications">
+              <PropertyRef Name="AddressID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Applicati__Appli__47DBAE45">
+          <End Role="ApplicationStatuses" Type="Self.ApplicationStatuses" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="Applications" Type="Self.Applications" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ApplicationStatuses">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Applications">
+              <PropertyRef Name="ApplicationStatusID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Applicati__Emplo__46E78A0C">
+          <End Role="Employees" Type="Self.Employees" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="Applications" Type="Self.Applications" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Employees">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Applications">
+              <PropertyRef Name="EmployeeID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Applicati__Resid__45F365D3">
+          <End Role="Residents" Type="Self.Residents" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="Applications" Type="Self.Applications" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Residents">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Applications">
+              <PropertyRef Name="ResidentID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Employees__Posit__4AB81AF0">
+          <End Role="Positions" Type="Self.Positions" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="Employees" Type="Self.Employees" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Positions">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Employees">
+              <PropertyRef Name="PositionID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_DebtsList_AllAddresses">
+          <End Role="AllAddresses" Type="Self.AllAddresses" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="DebtsList" Type="Self.DebtsList" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AllAddresses">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="DebtsList">
+              <PropertyRef Name="AddressID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_DebtsList_Residents">
+          <End Role="Residents" Type="Self.Residents" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="DebtsList" Type="Self.DebtsList" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Residents">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="DebtsList">
+              <PropertyRef Name="OwnerID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_PaymentReport_AllAddresses">
+          <End Role="AllAddresses" Type="Self.AllAddresses" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="PaymentReport" Type="Self.PaymentReport" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AllAddresses">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="PaymentReport">
+              <PropertyRef Name="AddressID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_PaymentReport_Residents">
+          <End Role="Residents" Type="Self.Residents" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="PaymentReport" Type="Self.PaymentReport" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Residents">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="PaymentReport">
+              <PropertyRef Name="OwnerID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="Хранилище HouseManageDBModelContainer">
+          <EntitySet Name="AllAddresses" EntityType="Self.AllAddresses" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Applications" EntityType="Self.Applications" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="ApplicationStatuses" EntityType="Self.ApplicationStatuses" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="DebtsList" EntityType="Self.DebtsList" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Employees" EntityType="Self.Employees" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="PaymentReport" EntityType="Self.PaymentReport" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Positions" EntityType="Self.Positions" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Residents" EntityType="Self.Residents" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK__Applicati__Addre__3D5E1FD2" Association="Self.FK__Applicati__Addre__3D5E1FD2">
+            <End Role="AllAddresses" EntitySet="AllAddresses" />
+            <End Role="Applications" EntitySet="Applications" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Applicati__Appli__47DBAE45" Association="Self.FK__Applicati__Appli__47DBAE45">
+            <End Role="ApplicationStatuses" EntitySet="ApplicationStatuses" />
+            <End Role="Applications" EntitySet="Applications" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Applicati__Emplo__46E78A0C" Association="Self.FK__Applicati__Emplo__46E78A0C">
+            <End Role="Employees" EntitySet="Employees" />
+            <End Role="Applications" EntitySet="Applications" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Applicati__Resid__45F365D3" Association="Self.FK__Applicati__Resid__45F365D3">
+            <End Role="Residents" EntitySet="Residents" />
+            <End Role="Applications" EntitySet="Applications" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Employees__Posit__4AB81AF0" Association="Self.FK__Employees__Posit__4AB81AF0">
+            <End Role="Positions" EntitySet="Positions" />
+            <End Role="Employees" EntitySet="Employees" />
+          </AssociationSet>
+          <AssociationSet Name="FK_DebtsList_AllAddresses" Association="Self.FK_DebtsList_AllAddresses">
+            <End Role="AllAddresses" EntitySet="AllAddresses" />
+            <End Role="DebtsList" EntitySet="DebtsList" />
+          </AssociationSet>
+          <AssociationSet Name="FK_DebtsList_Residents" Association="Self.FK_DebtsList_Residents">
+            <End Role="Residents" EntitySet="Residents" />
+            <End Role="DebtsList" EntitySet="DebtsList" />
+          </AssociationSet>
+          <AssociationSet Name="FK_PaymentReport_AllAddresses" Association="Self.FK_PaymentReport_AllAddresses">
+            <End Role="AllAddresses" EntitySet="AllAddresses" />
+            <End Role="PaymentReport" EntitySet="PaymentReport" />
+          </AssociationSet>
+          <AssociationSet Name="FK_PaymentReport_Residents" Association="Self.FK_PaymentReport_Residents">
+            <End Role="Residents" EntitySet="Residents" />
+            <End Role="PaymentReport" EntitySet="PaymentReport" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="HouseManageDBModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="AllAddresses">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="StartOfManagement" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="NumberOfStories" Type="Int32" Nullable="false" />
+          <Property Name="NumberOfFlats" Type="Int32" />
+          <Property Name="Year" Type="Int32" Nullable="false" />
+          <Property Name="AreaM2" Type="Double" Nullable="false" />
+          <NavigationProperty Name="Applications" Relationship="Self.FK__Applicati__Addre__3D5E1FD2" FromRole="AllAddresses" ToRole="Applications" />
+          <NavigationProperty Name="DebtsList" Relationship="Self.FK_DebtsList_AllAddresses" FromRole="AllAddresses" ToRole="DebtsList" />
+          <NavigationProperty Name="PaymentReport" Relationship="Self.FK_PaymentReport_AllAddresses" FromRole="AllAddresses" ToRole="PaymentReport" />
+        </EntityType>
+        <EntityType Name="Applications">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="AddressID" Type="Int32" Nullable="false" />
+          <Property Name="FlatNumber" Type="Int32" Nullable="false" />
+          <Property Name="ResidentID" Type="Int32" Nullable="false" />
+          <Property Name="PhoneNumber" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="ProblemDescription" Type="String" MaxLength="500" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="EmployeeID" Type="Int32" Nullable="false" />
+          <Property Name="ApplicationStatusID" Type="Int32" Nullable="false" />
+          <Property Name="DateOfCompletion" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="AllAddresses" Relationship="Self.FK__Applicati__Addre__3D5E1FD2" FromRole="Applications" ToRole="AllAddresses" />
+          <NavigationProperty Name="ApplicationStatuses" Relationship="Self.FK__Applicati__Appli__47DBAE45" FromRole="Applications" ToRole="ApplicationStatuses" />
+          <NavigationProperty Name="Employees" Relationship="Self.FK__Applicati__Emplo__46E78A0C" FromRole="Applications" ToRole="Employees" />
+          <NavigationProperty Name="Residents" Relationship="Self.FK__Applicati__Resid__45F365D3" FromRole="Applications" ToRole="Residents" />
+        </EntityType>
+        <EntityType Name="ApplicationStatuses">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Name" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+          <NavigationProperty Name="Applications" Relationship="Self.FK__Applicati__Appli__47DBAE45" FromRole="ApplicationStatuses" ToRole="Applications" />
+        </EntityType>
+        <EntityType Name="DebtsList">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="AddressID" Type="Int32" Nullable="false" />
+          <Property Name="FlatNumber" Type="Int32" Nullable="false" />
+          <Property Name="OwnerID" Type="Int32" Nullable="false" />
+          <Property Name="PhoneNumber" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Water" Type="Decimal" Precision="15" Scale="2" Nullable="false" />
+          <Property Name="Electricity" Type="Decimal" Precision="15" Scale="2" />
+          <NavigationProperty Name="AllAddresses" Relationship="Self.FK_DebtsList_AllAddresses" FromRole="DebtsList" ToRole="AllAddresses" />
+          <NavigationProperty Name="Residents" Relationship="Self.FK_DebtsList_Residents" FromRole="DebtsList" ToRole="Residents" />
+        </EntityType>
+        <EntityType Name="Employees">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="FIO" Type="String" MaxLength="150" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="PhoneNumber" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="PositionID" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="Applications" Relationship="Self.FK__Applicati__Emplo__46E78A0C" FromRole="Employees" ToRole="Applications" />
+          <NavigationProperty Name="Positions" Relationship="Self.FK__Employees__Posit__4AB81AF0" FromRole="Employees" ToRole="Positions" />
+        </EntityType>
+        <EntityType Name="PaymentReport">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="OwnerID" Type="Int32" Nullable="false" />
+          <Property Name="AddressID" Type="Int32" Nullable="false" />
+          <Property Name="FlatNumber" Type="Int32" Nullable="false" />
+          <Property Name="Period" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Credited" Type="Decimal" Precision="15" Scale="2" Nullable="false" />
+          <Property Name="Paid" Type="Decimal" Precision="15" Scale="2" />
+          <NavigationProperty Name="AllAddresses" Relationship="Self.FK_PaymentReport_AllAddresses" FromRole="PaymentReport" ToRole="AllAddresses" />
+          <NavigationProperty Name="Residents" Relationship="Self.FK_PaymentReport_Residents" FromRole="PaymentReport" ToRole="Residents" />
+        </EntityType>
+        <EntityType Name="Positions">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Name" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+          <NavigationProperty Name="Employees" Relationship="Self.FK__Employees__Posit__4AB81AF0" FromRole="Positions" ToRole="Employees" />
+        </EntityType>
+        <EntityType Name="Residents">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="FIO" Type="String" MaxLength="150" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="Applications" Relationship="Self.FK__Applicati__Resid__45F365D3" FromRole="Residents" ToRole="Applications" />
+          <NavigationProperty Name="DebtsList" Relationship="Self.FK_DebtsList_Residents" FromRole="Residents" ToRole="DebtsList" />
+          <NavigationProperty Name="PaymentReport" Relationship="Self.FK_PaymentReport_Residents" FromRole="Residents" ToRole="PaymentReport" />
+        </EntityType>
+        <Association Name="FK__Applicati__Addre__3D5E1FD2">
+          <End Role="AllAddresses" Type="Self.AllAddresses" Multiplicity="1" />
+          <End Role="Applications" Type="Self.Applications" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AllAddresses">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Applications">
+              <PropertyRef Name="AddressID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_DebtsList_AllAddresses">
+          <End Role="AllAddresses" Type="Self.AllAddresses" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="DebtsList" Type="Self.DebtsList" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AllAddresses">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="DebtsList">
+              <PropertyRef Name="AddressID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_PaymentReport_AllAddresses">
+          <End Role="AllAddresses" Type="Self.AllAddresses" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="PaymentReport" Type="Self.PaymentReport" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AllAddresses">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="PaymentReport">
+              <PropertyRef Name="AddressID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Applicati__Appli__47DBAE45">
+          <End Role="ApplicationStatuses" Type="Self.ApplicationStatuses" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="Applications" Type="Self.Applications" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ApplicationStatuses">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Applications">
+              <PropertyRef Name="ApplicationStatusID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Applicati__Emplo__46E78A0C">
+          <End Role="Employees" Type="Self.Employees" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="Applications" Type="Self.Applications" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Employees">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Applications">
+              <PropertyRef Name="EmployeeID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Applicati__Resid__45F365D3">
+          <End Role="Residents" Type="Self.Residents" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="Applications" Type="Self.Applications" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Residents">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Applications">
+              <PropertyRef Name="ResidentID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_DebtsList_Residents">
+          <End Role="Residents" Type="Self.Residents" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="DebtsList" Type="Self.DebtsList" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Residents">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="DebtsList">
+              <PropertyRef Name="OwnerID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Employees__Posit__4AB81AF0">
+          <End Role="Positions" Type="Self.Positions" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="Employees" Type="Self.Employees" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Positions">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Employees">
+              <PropertyRef Name="PositionID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_PaymentReport_Residents">
+          <End Role="Residents" Type="Self.Residents" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="PaymentReport" Type="Self.PaymentReport" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Residents">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="PaymentReport">
+              <PropertyRef Name="OwnerID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="HouseManageDBEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="AllAddresses" EntityType="Self.AllAddresses" />
+          <EntitySet Name="Applications" EntityType="Self.Applications" />
+          <EntitySet Name="ApplicationStatuses" EntityType="Self.ApplicationStatuses" />
+          <EntitySet Name="DebtsList" EntityType="Self.DebtsList" />
+          <EntitySet Name="Employees" EntityType="Self.Employees" />
+          <EntitySet Name="PaymentReport" EntityType="Self.PaymentReport" />
+          <EntitySet Name="Positions" EntityType="Self.Positions" />
+          <EntitySet Name="Residents" EntityType="Self.Residents" />
+          <AssociationSet Name="FK__Applicati__Addre__3D5E1FD2" Association="Self.FK__Applicati__Addre__3D5E1FD2">
+            <End Role="AllAddresses" EntitySet="AllAddresses" />
+            <End Role="Applications" EntitySet="Applications" />
+          </AssociationSet>
+          <AssociationSet Name="FK_DebtsList_AllAddresses" Association="Self.FK_DebtsList_AllAddresses">
+            <End Role="AllAddresses" EntitySet="AllAddresses" />
+            <End Role="DebtsList" EntitySet="DebtsList" />
+          </AssociationSet>
+          <AssociationSet Name="FK_PaymentReport_AllAddresses" Association="Self.FK_PaymentReport_AllAddresses">
+            <End Role="AllAddresses" EntitySet="AllAddresses" />
+            <End Role="PaymentReport" EntitySet="PaymentReport" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Applicati__Appli__47DBAE45" Association="Self.FK__Applicati__Appli__47DBAE45">
+            <End Role="ApplicationStatuses" EntitySet="ApplicationStatuses" />
+            <End Role="Applications" EntitySet="Applications" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Applicati__Emplo__46E78A0C" Association="Self.FK__Applicati__Emplo__46E78A0C">
+            <End Role="Employees" EntitySet="Employees" />
+            <End Role="Applications" EntitySet="Applications" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Applicati__Resid__45F365D3" Association="Self.FK__Applicati__Resid__45F365D3">
+            <End Role="Residents" EntitySet="Residents" />
+            <End Role="Applications" EntitySet="Applications" />
+          </AssociationSet>
+          <AssociationSet Name="FK_DebtsList_Residents" Association="Self.FK_DebtsList_Residents">
+            <End Role="Residents" EntitySet="Residents" />
+            <End Role="DebtsList" EntitySet="DebtsList" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Employees__Posit__4AB81AF0" Association="Self.FK__Employees__Posit__4AB81AF0">
+            <End Role="Positions" EntitySet="Positions" />
+            <End Role="Employees" EntitySet="Employees" />
+          </AssociationSet>
+          <AssociationSet Name="FK_PaymentReport_Residents" Association="Self.FK_PaymentReport_Residents">
+            <End Role="Residents" EntitySet="Residents" />
+            <End Role="PaymentReport" EntitySet="PaymentReport" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="Хранилище HouseManageDBModelContainer" CdmEntityContainer="HouseManageDBEntities">
+          <EntitySetMapping Name="AllAddresses">
+            <EntityTypeMapping TypeName="HouseManageDBModel.AllAddresses">
+              <MappingFragment StoreEntitySet="AllAddresses">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="StartOfManagement" ColumnName="StartOfManagement" />
+                <ScalarProperty Name="NumberOfStories" ColumnName="NumberOfStories" />
+                <ScalarProperty Name="NumberOfFlats" ColumnName="NumberOfFlats" />
+                <ScalarProperty Name="Year" ColumnName="Year" />
+                <ScalarProperty Name="AreaM2" ColumnName="AreaM2" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Applications">
+            <EntityTypeMapping TypeName="HouseManageDBModel.Applications">
+              <MappingFragment StoreEntitySet="Applications">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="AddressID" ColumnName="AddressID" />
+                <ScalarProperty Name="FlatNumber" ColumnName="FlatNumber" />
+                <ScalarProperty Name="ResidentID" ColumnName="ResidentID" />
+                <ScalarProperty Name="PhoneNumber" ColumnName="PhoneNumber" />
+                <ScalarProperty Name="ProblemDescription" ColumnName="ProblemDescription" />
+                <ScalarProperty Name="EmployeeID" ColumnName="EmployeeID" />
+                <ScalarProperty Name="ApplicationStatusID" ColumnName="ApplicationStatusID" />
+                <ScalarProperty Name="DateOfCompletion" ColumnName="DateOfCompletion" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ApplicationStatuses">
+            <EntityTypeMapping TypeName="HouseManageDBModel.ApplicationStatuses">
+              <MappingFragment StoreEntitySet="ApplicationStatuses">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="DebtsList">
+            <EntityTypeMapping TypeName="HouseManageDBModel.DebtsList">
+              <MappingFragment StoreEntitySet="DebtsList">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="AddressID" ColumnName="AddressID" />
+                <ScalarProperty Name="FlatNumber" ColumnName="FlatNumber" />
+                <ScalarProperty Name="OwnerID" ColumnName="OwnerID" />
+                <ScalarProperty Name="PhoneNumber" ColumnName="PhoneNumber" />
+                <ScalarProperty Name="Water" ColumnName="Water" />
+                <ScalarProperty Name="Electricity" ColumnName="Electricity" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Employees">
+            <EntityTypeMapping TypeName="HouseManageDBModel.Employees">
+              <MappingFragment StoreEntitySet="Employees">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="FIO" ColumnName="FIO" />
+                <ScalarProperty Name="PhoneNumber" ColumnName="PhoneNumber" />
+                <ScalarProperty Name="PositionID" ColumnName="PositionID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PaymentReport">
+            <EntityTypeMapping TypeName="HouseManageDBModel.PaymentReport">
+              <MappingFragment StoreEntitySet="PaymentReport">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="OwnerID" ColumnName="OwnerID" />
+                <ScalarProperty Name="AddressID" ColumnName="AddressID" />
+                <ScalarProperty Name="FlatNumber" ColumnName="FlatNumber" />
+                <ScalarProperty Name="Period" ColumnName="Period" />
+                <ScalarProperty Name="Credited" ColumnName="Credited" />
+                <ScalarProperty Name="Paid" ColumnName="Paid" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Positions">
+            <EntityTypeMapping TypeName="HouseManageDBModel.Positions">
+              <MappingFragment StoreEntitySet="Positions">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Residents">
+            <EntityTypeMapping TypeName="HouseManageDBModel.Residents">
+              <MappingFragment StoreEntitySet="Residents">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="FIO" ColumnName="FIO" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="false" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="Нет" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="7ca34b8bac4f4845a5b5be43072373d4" Name="Diagram1">
+        <EntityTypeShape EntityType="HouseManageDBModel.AllAddresses" Width="1.5" PointX="0.75" PointY="5.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="HouseManageDBModel.Applications" Width="1.5" PointX="3" PointY="4.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="HouseManageDBModel.ApplicationStatuses" Width="1.5" PointX="0.75" PointY="9.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="HouseManageDBModel.DebtsList" Width="1.5" PointX="6" PointY="5.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="HouseManageDBModel.Employees" Width="1.5" PointX="0.75" PointY="11.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HouseManageDBModel.PaymentReport" Width="1.5" PointX="3" PointY="1.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="HouseManageDBModel.Positions" Width="1.5" PointX="1.5" PointY="15" IsExpanded="true" />
+        <EntityTypeShape EntityType="HouseManageDBModel.Residents" Width="1.5" PointX="0.75" PointY="1.625" IsExpanded="true" />
+        <AssociationConnector Association="HouseManageDBModel.FK__Applicati__Addre__3D5E1FD2" ManuallyRouted="false" />
+        <AssociationConnector Association="HouseManageDBModel.FK_DebtsList_AllAddresses" ManuallyRouted="false" />
+        <AssociationConnector Association="HouseManageDBModel.FK_PaymentReport_AllAddresses" ManuallyRouted="false" />
+        <AssociationConnector Association="HouseManageDBModel.FK__Applicati__Appli__47DBAE45" ManuallyRouted="false" />
+        <AssociationConnector Association="HouseManageDBModel.FK__Applicati__Emplo__46E78A0C" ManuallyRouted="false" />
+        <AssociationConnector Association="HouseManageDBModel.FK__Applicati__Resid__45F365D3" ManuallyRouted="false" />
+        <AssociationConnector Association="HouseManageDBModel.FK_DebtsList_Residents" ManuallyRouted="false" />
+        <AssociationConnector Association="HouseManageDBModel.FK__Employees__Posit__4AB81AF0" ManuallyRouted="false" />
+        <AssociationConnector Association="HouseManageDBModel.FK_PaymentReport_Residents" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>
